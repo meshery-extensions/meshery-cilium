@@ -8,8 +8,6 @@ linters:
   enable:
     - dogsled
     - errcheck
-    - gofmt
-    - goimports
     - govet
     - lll
     - misspell
@@ -30,8 +28,6 @@ linters:
     funlen:
       lines: 100
       statements: 50
-    gci:
-      local-prefixes: github.com/golangci/golangci-lint
     goconst:
       min-len: 2
       min-occurrences: 2
@@ -50,10 +46,7 @@ linters:
         - wrapperFunc
     gocyclo:
       min-complexity: 15
-    goimports:
-      local-prefixes: github.com/golangci/golangci-lint
     govet:
-      check-shadowing: false
       settings:
         printf:
           funcs:
@@ -66,7 +59,6 @@ linters:
     misspell:
       locale: US
     nolintlint:
-      allow-leading-space: true
       allow-unused: false
       require-explanation: false
       require-specific: false
@@ -79,3 +71,8 @@ linters:
       - linters:
           - gocritic
         text: "unnecessaryDefer:"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
