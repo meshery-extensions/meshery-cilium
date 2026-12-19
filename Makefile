@@ -70,16 +70,19 @@ test: dep-check
 #.SILENT: dep-check
 
 INSTALLED_GO_VERSION=$(shell go version)
+INSTALLED_GO_VER := $(patsubst go%,%,$(word 3,$(INSTALLED_GO_VERSION)))
+INSTALLED_GO_MAJOR_MINOR := $(word 1,$(subst ., ,$(INSTALLED_GO_VER))).$(word 2,$(subst ., ,$(INSTALLED_GO_VER)))
+TARGET_GO_MAJOR_MINOR := $(word 1,$(subst ., ,$(GOVERSION))).$(word 2,$(subst ., ,$(GOVERSION)))
 
 dep-check:
 	
-ifeq (,$(findstring $(GOVERSION), $(INSTALLED_GO_VERSION)))
+ifneq ($(INSTALLED_GO_MAJOR_MINOR),$(TARGET_GO_MAJOR_MINOR))
 # Only send a warning.
-# @echo "Dependency missing: go$(GOVERSION). Ensure 'go$(GOVERSION).x' is installed and available in your 'PATH'"	
+# @echo "Dependency missing: go$(TARGET_GO_MAJOR_MINOR).x. Ensure 'go$(TARGET_GO_MAJOR_MINOR).x' is installed and available in your 'PATH'"	
 	@echo "GOVERSION: " $(GOVERSION)
 	@echo "INSTALLED_GO_VERSION: " $(INSTALLED_GO_VERSION) 
 # Force error and stop.
 	$(error Found $(INSTALLED_GO_VERSION). \
-	 Required golang version is: 'go$(GOVERSION).x'. \
-	 Ensure go '$(GOVERSION).x' is installed and available in your 'PATH'.)
+	 Required golang version is: 'go$(TARGET_GO_MAJOR_MINOR).x'. \
+	 Ensure go '$(TARGET_GO_MAJOR_MINOR).x' is installed and available in your 'PATH'.)
 endif
