@@ -13,7 +13,7 @@ jobs:
     name: Check & Review code
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/setup-go@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: 1.23
       - uses: actions/checkout@v7.0.1
@@ -40,7 +40,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Go
-        uses: actions/setup-go@v7.0.1
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: 1.23
       - name: Install and run errcheck
@@ -56,7 +56,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Go
-        uses: actions/setup-go@v7.0.1
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: 1.23
       - run: |
@@ -78,7 +78,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Go
-        uses: actions/setup-go@v7.0.1
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: 1.23
       - uses: dominikh/staticcheck-action@v1.3.0
@@ -94,7 +94,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Go
-        uses: actions/setup-go@v7.0.1
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: 1.23
       - run: GOPROXY=https://proxy.golang.org,direct GOSUMDB=off GO111MODULE=on go vet -tags draft ./...
@@ -124,7 +124,7 @@ jobs:
        with:
         fetch-depth: 1
      - name: Setup Go
-       uses: actions/setup-go@v7.0.1
+       uses: actions/setup-go@v7.1.0
        with:
         go-version: 1.23
      - name: Create cluster using KinD
