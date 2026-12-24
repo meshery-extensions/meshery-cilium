@@ -43,6 +43,10 @@ A self-service engineering platform, <a href="https://meshery.io">Meshery</a>, i
 </p>
 <br /><br />
 
+## Logging
+
+The adapter logs at the `info` level by default. To log at the `debug` level, set the environment variable `DEBUG=true`.
+
 ## Join the Community!
 
 <a name="contributing"></a><a name="community"></a>
