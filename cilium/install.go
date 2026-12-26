@@ -184,7 +184,7 @@ func (h *Cilium) getExecutable(release string) (string, error) {
 
 	// Proceed to download the binary in the config root path
 	h.Log.Info("cilium not found in the path, downloading...")
-	res, err := downloadTar(release) // realease now hard-coded, resolve this
+	res, err := downloadTar(release) // release now hard-coded, resolve this
 
 	if err != nil {
 		return "", ErrDownloadingTar(err)
