@@ -28,6 +28,7 @@ import (
 	"github.com/layer5io/meshery-cilium/cilium"
 	"github.com/layer5io/meshery-cilium/cilium/oam"
 	"github.com/layer5io/meshery-cilium/internal/config"
+	"github.com/layer5io/meshery-cilium/internal/logging"
 	configprovider "github.com/layer5io/meshkit/config/provider"
 	"github.com/layer5io/meshkit/logger"
 	"github.com/layer5io/meshkit/utils/events"
@@ -38,6 +39,7 @@ var (
 	version     = "edge"
 	gitsha      = "none"
 	instanceID  = uuid.NewString()
+	isDebug     = os.Getenv("DEBUG") == "true"
 )
 
 func init() {
@@ -53,7 +55,8 @@ func init() {
 func main() {
 	// Initialize Logger instance
 	log, err := logger.New(serviceName, logger.Options{
-		Format: logger.SyslogLogFormat,
+		Format:   logger.SyslogLogFormat,
+		LogLevel: int(logging.LevelForDebug(isDebug)),
 	})
 	if err != nil {
 		fmt.Println(err)
