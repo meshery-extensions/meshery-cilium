@@ -317,7 +317,7 @@ func tarxzf(location string, stream io.Reader) error {
 			}
 
 		default:
-			return ErrTarXZF(err)
+			return ErrTarXZF(fmt.Errorf("unsupported entry %q of type %q", header.Name, header.Typeflag))
 		}
 	}
 
