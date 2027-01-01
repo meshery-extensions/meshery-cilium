@@ -4,6 +4,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -36,6 +37,9 @@ func TestTarxzfUnsupportedEntry(t *testing.T) {
 			}
 			if !strings.Contains(err.Error(), header.Name) {
 				t.Errorf("error %q does not name the entry %q", err, header.Name)
+			}
+			if wantType := fmt.Sprintf("of type %q", header.Typeflag); !strings.Contains(err.Error(), wantType) {
+				t.Errorf("error %q does not contain %q", err, wantType)
 			}
 		})
 	}
